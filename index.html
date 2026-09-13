@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paulo Rick Santos Andrade — Desenvolvedor de Software</title>
+<meta name="description" content="Portfólio de Paulo Rick Santos Andrade, Desenvolvedor de Software em Feira de Santana - BA.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#0B0F19',
+          panel: '#111827',
+          ink: '#F9FAFB',
+          mute: '#8B93A7',
+          cyan: '#00F2FE',
+          green: '#10B981',
+        },
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root{ color-scheme: dark; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #0B0F19;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(0,242,254,0.07), transparent 40%),
+      radial-gradient(circle at 88% 32%, rgba(16,185,129,0.06), transparent 40%);
+  }
+
+  ::selection { background: #00F2FE; color: #0B0F19; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #0B0F19; }
+  ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #00F2FE55; }
+
+  /* Focus visibility for accessibility */
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid #00F2FE;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .glass {
+    background: rgba(17, 24, 39, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .glass-strong {
+    background: rgba(17, 24, 39, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  .glow-border {
+    position: relative;
+    transition: border-color .35s ease, transform .35s ease, box-shadow .35s ease;
+  }
+  .glow-border:hover, .glow-border:focus-within {
+    border-color: rgba(0,242,254,0.55);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 45px -20px rgba(0,242,254,0.28);
+  }
+
+  .text-glow { text-shadow: 0 0 24px rgba(0,242,254,0.35); }
+
+  .avatar-glow {
+    border: 2px solid rgba(0,242,254,0.65);
+    box-shadow: 0 0 0 4px rgba(0,242,254,0.12), 0 0 18px rgba(0,242,254,0.35);
+  }
+
+  .cursor-blink::after {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    background: #00F2FE;
+    margin-left: 4px;
+    vertical-align: -0.15em;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .pulse-dot {
+    box-shadow: 0 0 0 0 rgba(16,185,129,0.7);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(16,185,129,0.55); }
+    70%  { box-shadow: 0 0 0 10px rgba(16,185,129,0); }
+    100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .tab-btn[aria-selected="true"] {
+    color: #0B0F19;
+    background: #00F2FE;
+  }
+  .tab-btn[aria-selected="true"] .tab-dot { background: #0B0F19; }
+
+  .timeline-line {
+    background: linear-gradient(to bottom, rgba(0,242,254,0.7), rgba(16,185,129,0.5), transparent);
+  }
+
+  .code-line-num { color: #3b4353; user-select: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+
+<body class="bg-bg text-ink font-sans antialiased selection:bg-cyan selection:text-bg">
+
+<!-- ============ NAV ============ -->
+<header class="fixed top-0 inset-x-0 z-50">
+  <nav class="max-w-6xl mx-auto px-6">
+    <div class="mt-4 glass rounded-2xl px-5 py-3 flex items-center justify-between">
+      <a href="#top" class="font-mono text-sm text-ink hover:text-cyan transition-colors">
+        <span class="text-cyan">&gt;</span> paulo<span class="text-mute">.</span>rick
+      </a>
+      <div class="hidden md:flex items-center gap-8 font-mono text-[13px] text-mute">
+        <a href="#projetos" class="hover:text-cyan transition-colors">projetos</a>
+        <a href="#stack" class="hover:text-cyan transition-colors">stack</a>
+        <a href="#trajetoria" class="hover:text-cyan transition-colors">trajetória</a>
+        <a href="#contato" class="hover:text-cyan transition-colors">contato</a>
+      </div>
+      <a href="#contato" class="font-mono text-[13px] px-4 py-1.5 rounded-lg border border-cyan/40 text-cyan hover:bg-cyan hover:text-bg transition-colors">
+        fale comigo
+      </a>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative min-h-screen flex items-center pt-32 pb-20 grid-lines overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, transparent 60%, #0B0F19 100%);"></div>
+
+  <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-5 gap-12 items-center relative">
+
+    <div class="lg:col-span-3">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="relative shrink-0">
+          <!-- Foto real de Paulo Rick (recorte de rosto/ombros para o avatar circular) -->
+          <img
+            src="avatar.jpg"
+            alt="Foto de Paulo Rick Santos Andrade"
+            class="avatar-glow w-16 h-16 rounded-full object-cover"
+            loading="lazy"
+          >
+          <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-green border-2 border-bg"></span>
+        </div>
+        <div>
+          <p class="font-sans font-semibold text-sm leading-tight">Paulo Rick Santos Andrade</p>
+          <p class="font-mono text-xs text-mute">Desenvolvedor de Software</p>
+        </div>
+      </div>
+
+      <div class="inline-flex items-center gap-2 font-mono text-xs text-green glass rounded-full px-3 py-1.5 mb-8">
+        <span class="w-2 h-2 rounded-full bg-green pulse-dot"></span>
+        disponível para novos projetos &amp; estágio
+      </div>
+
+      <h1 class="font-sans font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-tight text-ink">
+        Criando softwares que
+        <span class="block text-glow" style="color:#00F2FE;">resolvem problemas reais</span>
+        do mercado.
+      </h1>
+
+      <p class="mt-6 font-mono text-sm sm:text-base text-mute max-w-xl leading-relaxed">
+        <span id="typed"></span><span class="cursor-blink"></span>
+      </p>
+
+      <p class="mt-4 text-mute max-w-xl leading-relaxed">
+        Paulo Rick — Desenvolvedor de Software em Feira de Santana, BA. Especialista em transformar
+        necessidades operacionais em código funcional e eficiente.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3 font-mono text-xs">
+        <span class="px-3 py-1.5 rounded-lg glass text-mute">Engenharia de Software (Unifan · 2026)</span>
+        <span class="px-3 py-1.5 rounded-lg glass text-mute">Técnico em Dev de Sistemas (SENAI)</span>
+      </div>
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#projetos" class="px-6 py-3 rounded-xl bg-cyan text-bg font-semibold hover:brightness-110 transition">
+          Ver projetos
+        </a>
+        <a href="#contato" class="px-6 py-3 rounded-xl border border-mute/30 text-ink font-semibold hover:border-cyan hover:text-cyan transition">
+          Download CV / Contato
+        </a>
+      </div>
+    </div>
+
+    <!-- terminal como visual principal da hero -->
+    <div class="lg:col-span-2">
+      <div class="glass-strong rounded-2xl overflow-hidden shadow-2xl shadow-black/40">
+        <div class="flex items-center gap-2 px-4 py-3 border-b border-white/5">
+          <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#febc2e]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#28c840]"></span>
+          <span class="ml-3 font-mono text-[11px] text-mute">whoami.sh</span>
+        </div>
+        <div class="p-5 font-mono text-[13px] leading-7">
+          <p><span class="text-green">$</span> <span class="text-mute">cat</span> perfil.json</p>
+          <p class="text-mute">{</p>
+          <p class="pl-4"><span class="text-cyan">"nome"</span>: <span class="text-ink">"Paulo Rick Santos Andrade"</span>,</p>
+          <p class="pl-4"><span class="text-cyan">"cargo"</span>: <span class="text-ink">"Dev de Software"</span>,</p>
+          <p class="pl-4"><span class="text-cyan">"local"</span>: <span class="text-ink">"Feira de Santana, BA"</span>,</p>
+          <p class="pl-4"><span class="text-cyan">"stack"</span>: [<span class="text-ink">"Java", "JS", "Dart"</span>],</p>
+          <p class="pl-4"><span class="text-cyan">"foco"</span>: <span class="text-ink">"soluções de impacto real"</span></p>
+          <p class="text-mute">}</p>
+          <p class="mt-2"><span class="text-green">$</span> <span class="text-mute">status</span> --check</p>
+          <p class="text-green">✓ pronto para novos desafios</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FEATURED CASE STUDY ============ -->
+<section class="py-24 border-t border-white/5">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="reveal flex items-center gap-4 mb-10">
+      <span class="w-2 h-8 rounded-full bg-cyan"></span>
+      <h2 class="font-sans font-bold text-2xl sm:text-3xl">Estudo de caso em destaque</h2>
+    </div>
+
+    <div class="reveal glass rounded-3xl p-8 sm:p-12 grid lg:grid-cols-5 gap-10">
+
+      <div class="lg:col-span-3">
+        <span class="inline-block font-mono text-xs text-green border border-green/30 rounded-full px-3 py-1 mb-5">
+          em uso ativo no mercado local
+        </span>
+        <h3 class="font-sans font-extrabold text-2xl sm:text-3xl mb-6">
+          Sistema de Gestão Comercial — Feiraguay
+        </h3>
+
+        <div class="space-y-6 text-mute leading-relaxed">
+          <div>
+            <p class="font-mono text-xs text-cyan mb-1">desafio</p>
+            <p>Criar uma solução local para uma loja física no centro comercial do Feiraguay que automatizasse
+              vendas e estoque, sem a complexidade de um ERP tradicional.</p>
+          </div>
+          <div>
+            <p class="font-mono text-xs text-cyan mb-1">solução desenvolvida</p>
+            <p>Sistema com controle de estoque em tempo real, frente de caixa (PDV), registro de vendas e
+              faturamento mensal — tudo em um único fluxo simples para o lojista.</p>
+          </div>
+          <div>
+            <p class="font-mono text-xs text-cyan mb-1">impacto</p>
+            <p>Redução drástica de erros de inventário e otimização da rotina diária da loja, que hoje opera
+              o dia a dia inteiro dentro do sistema.</p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-2 font-mono text-xs">
+          <span class="px-3 py-1 rounded-lg bg-white/5 text-mute">JavaScript</span>
+          <span class="px-3 py-1 rounded-lg bg-white/5 text-mute">HTML5</span>
+          <span class="px-3 py-1 rounded-lg bg-white/5 text-mute">CSS3</span>
+          <span class="px-3 py-1 rounded-lg bg-white/5 text-mute">MySQL</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 grid grid-cols-2 gap-4 content-start">
+        <div class="glass rounded-2xl p-5">
+          <p class="font-mono text-3xl font-bold text-cyan">100%</p>
+          <p class="font-mono text-xs text-mute mt-1">operação diária no sistema</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <p class="font-mono text-3xl font-bold text-green">4</p>
+          <p class="font-mono text-xs text-mute mt-1">módulos integrados</p>
+        </div>
+        <div class="glass rounded-2xl p-5 col-span-2">
+          <p class="font-mono text-xs text-mute mb-2">módulos do sistema</p>
+          <ul class="font-mono text-[13px] space-y-1.5 text-ink">
+            <li>· Controle de estoque</li>
+            <li>· Frente de caixa (PDV)</li>
+            <li>· Registro de vendas</li>
+            <li>· Faturamento mensal</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT GALLERY ============ -->
+<section id="projetos" class="py-24 border-t border-white/5">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="reveal flex items-center gap-4 mb-4">
+      <span class="w-2 h-8 rounded-full bg-cyan"></span>
+      <h2 class="font-sans font-bold text-2xl sm:text-3xl">Outros projetos</h2>
+    </div>
+    <p class="reveal text-mute mb-12 max-w-xl">Clique em um card para abrir os detalhes de cada solução.</p>
+
+    <div class="grid sm:grid-cols-2 gap-6">
+
+      <details class="reveal group glow-border glass rounded-2xl p-6 open:pb-6" open>
+        <summary class="list-none cursor-pointer flex items-start justify-between gap-4">
+          <div>
+            <h3 class="font-sans font-bold text-lg">Sistema de Reservas para Condomínios</h3>
+            <p class="font-mono text-xs text-mute mt-2">JavaScript · HTML5 · CSS3</p>
+          </div>
+          <span class="font-mono text-cyan text-lg mt-1 transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="text-mute mt-4 leading-relaxed text-sm">
+          Aplicação para automação de agendamentos de áreas comuns — salão de festas, quadras — evitando
+          conflitos de datas e centralizando as reservas dos moradores em um único calendário.
+        </p>
+      </details>
+
+      <details class="reveal group glow-border glass rounded-2xl p-6 open:pb-6">
+        <summary class="list-none cursor-pointer flex items-start justify-between gap-4">
+          <div>
+            <h3 class="font-sans font-bold text-lg">Lanche_F</h3>
+            <p class="font-mono text-xs text-mute mt-2">Java · Spring Boot · APIs RESTful</p>
+          </div>
+          <span class="font-mono text-cyan text-lg mt-1 transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="text-mute mt-4 leading-relaxed text-sm">
+          Sistema para lanchonete desenvolvido em Java com Spring Boot, expondo APIs RESTful para gestão
+          de pedidos do início ao fim do fluxo de atendimento.
+        </p>
+      </details>
+
+      <details class="reveal group glow-border glass rounded-2xl p-6 open:pb-6">
+        <summary class="list-none cursor-pointer flex items-start justify-between gap-4">
+          <div>
+            <h3 class="font-sans font-bold text-lg">Quiz_Projeto</h3>
+            <p class="font-mono text-xs text-mute mt-2">Flutter · Dart</p>
+          </div>
+          <span class="font-mono text-cyan text-lg mt-1 transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="text-mute mt-4 leading-relaxed text-sm">
+          Aplicativo mobile interativo desenvolvido em Flutter/Dart, com foco em gerenciamento de estado
+          e em uma interface responsiva para diferentes tamanhos de tela.
+        </p>
+      </details>
+
+      <details class="reveal group glow-border glass rounded-2xl p-6 open:pb-6">
+        <summary class="list-none cursor-pointer flex items-start justify-between gap-4">
+          <div>
+            <h3 class="font-sans font-bold text-lg">Landing Page de Alta Conversão</h3>
+            <p class="font-mono text-xs text-mute mt-2">HTML5 · CSS3 · UX</p>
+          </div>
+          <span class="font-mono text-cyan text-lg mt-1 transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="text-mute mt-4 leading-relaxed text-sm">
+          Página web responsiva construída com foco em semântica, acessibilidade e experiência do
+          usuário, pensada para guiar o visitante até a ação principal.
+        </p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECH STACK ============ -->
+<section id="stack" class="py-24 border-t border-white/5">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="reveal flex items-center gap-4 mb-10">
+      <span class="w-2 h-8 rounded-full bg-cyan"></span>
+      <h2 class="font-sans font-bold text-2xl sm:text-3xl">Tech stack</h2>
+    </div>
+
+    <div class="reveal glass rounded-3xl p-6 sm:p-8">
+      <div role="tablist" aria-label="Categorias de tecnologia" class="flex flex-wrap gap-2 mb-8 font-mono text-xs">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="linguagens">
+          <span class="tab-dot"></span>Linguagens
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="web">
+          <span class="tab-dot"></span>Web &amp; Mobile
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="backend">
+          <span class="tab-dot"></span>Backend &amp; Dados
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="ferramentas">
+          <span class="tab-dot"></span>Ferramentas
+        </button>
+      </div>
+
+      <div data-panel="linguagens" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+        <div class="tech-chip">Java</div>
+        <div class="tech-chip">JavaScript</div>
+        <div class="tech-chip">Dart</div>
+        <div class="tech-chip">Python</div>
+        <div class="tech-chip">C#</div>
+        <div class="tech-chip">C++</div>
+      </div>
+
+      <div data-panel="web" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+        <div class="tech-chip">HTML5</div>
+        <div class="tech-chip">CSS3</div>
+        <div class="tech-chip">Flutter</div>
+        <div class="tech-chip">APIs RESTful</div>
+      </div>
+
+      <div data-panel="backend" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+        <div class="tech-chip">Spring Boot</div>
+        <div class="tech-chip">MySQL</div>
+        <div class="tech-chip">SQL</div>
+      </div>
+
+      <div data-panel="ferramentas" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+        <div class="tech-chip">Git</div>
+        <div class="tech-chip">GitHub</div>
+        <div class="tech-chip">Clean Code</div>
+        <div class="tech-chip">POO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section id="trajetoria" class="py-24 border-t border-white/5">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="reveal flex items-center gap-4 mb-14">
+      <span class="w-2 h-8 rounded-full bg-cyan"></span>
+      <h2 class="font-sans font-bold text-2xl sm:text-3xl">Trajetória &amp; formação</h2>
+    </div>
+
+    <div class="relative pl-10">
+      <div class="absolute left-[7px] top-1 bottom-1 w-px timeline-line"></div>
+
+      <div class="reveal relative pb-12">
+        <span class="absolute -left-[35px] top-1 w-3 h-3 rounded-full bg-cyan shadow-[0_0_12px_2px_rgba(0,242,254,0.6)]"></span>
+        <p class="font-mono text-xs text-cyan mb-1">2026 — presente</p>
+        <h3 class="font-sans font-bold text-lg">Desenvolvedor Freelance / Independente</h3>
+        <p class="text-mute mt-1 text-sm">Desenvolvimento e manutenção de sistemas sob demanda para pequenos negócios locais.</p>
+      </div>
+
+      <div class="reveal relative pb-12">
+        <span class="absolute -left-[35px] top-1 w-3 h-3 rounded-full bg-green shadow-[0_0_12px_2px_rgba(16,185,129,0.5)]"></span>
+        <p class="font-mono text-xs text-green mb-1">08/2026</p>
+        <h3 class="font-sans font-bold text-lg">Bacharelado em Engenharia de Software — Unifan</h3>
+      </div>
+
+      <div class="reveal relative pb-12">
+        <span class="absolute -left-[35px] top-1 w-3 h-3 rounded-full bg-mute"></span>
+        <p class="font-mono text-xs text-mute mb-1">2025 — 2026</p>
+        <h3 class="font-sans font-bold text-lg">Técnico em Desenvolvimento de Sistemas — SENAI</h3>
+        <p class="text-mute mt-1 text-sm">Práticas com Git, Programação Orientada a Objetos e projetos em equipe.</p>
+      </div>
+
+      <div class="reveal relative">
+        <span class="absolute -left-[35px] top-1 w-3 h-3 rounded-full bg-mute"></span>
+        <p class="font-mono text-xs text-mute mb-1">certificações · Cisco</p>
+        <h3 class="font-sans font-bold text-lg">Fundamentos de Python · Defesa de Rede · Get Connected</h3>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER / CONTACT ============ -->
+<footer id="contato" class="relative py-24 border-t border-white/5 overflow-hidden">
+  <div class="absolute inset-0 grid-lines opacity-60 pointer-events-none"></div>
+  <div class="max-w-6xl mx-auto px-6 relative">
+
+    <div class="reveal text-center max-w-2xl mx-auto mb-14">
+      <h2 class="font-sans font-extrabold text-3xl sm:text-4xl text-glow" style="color:#00F2FE;">
+        Vamos construir algo juntos?
+      </h2>
+      <p class="text-mute mt-4">
+        Estou disponível para novos projetos e oportunidades de estágio. Escolha o canal que preferir.
+      </p>
+    </div>
+
+    <div class="reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+      <a href="mailto:paulo.rick.santosa@gmail.com" class="glow-border glass rounded-2xl p-6 flex flex-col gap-3">
+        <span class="font-mono text-xs text-cyan">e-mail</span>
+        <span class="font-mono text-sm break-all">paulo.rick.santosa@gmail.com</span>
+      </a>
+
+      <a href="https://github.com/RkSantts" target="_blank" rel="noopener noreferrer" class="glow-border glass rounded-2xl p-6 flex flex-col gap-3">
+        <span class="font-mono text-xs text-cyan">github</span>
+        <span class="font-mono text-sm">github.com/RkSantts</span>
+      </a>
+
+      <a href="https://www.linkedin.com/in/rick-santos-/" target="_blank" rel="noopener noreferrer" class="glow-border glass rounded-2xl p-6 flex flex-col gap-3">
+        <span class="font-mono text-xs text-cyan">linkedin</span>
+        <span class="font-mono text-sm">in/rick-santos-</span>
+      </a>
+
+      <a href="https://wa.me/5575988157072" target="_blank" rel="noopener noreferrer" class="glow-border glass rounded-2xl p-6 flex flex-col gap-3">
+        <span class="font-mono text-xs text-cyan">whatsapp</span>
+        <span class="font-mono text-sm">(75) 98815-7072</span>
+      </a>
+
+    </div>
+
+    <div class="reveal mt-16 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-mute">
+      <p>&copy; <span id="year"></span> Paulo Rick Santos Andrade.</p>
+      <p>Feira de Santana — BA, Brasil</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    border: 1px solid rgba(148,163,184,0.18);
+    color: #8B93A7;
+    transition: all .25s ease;
+  }
+  .tab-btn:hover { color: #F9FAFB; border-color: rgba(0,242,254,0.4); }
+  .tab-dot { width: 6px; height: 6px; border-radius: 9999px; background: #8B93A7; display:inline-block; }
+
+  .tech-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    text-align: center;
+    padding: 14px 8px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(148,163,184,0.12);
+    color: #F9FAFB;
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .tech-chip:hover { border-color: rgba(0,242,254,0.45); transform: translateY(-2px); }
+</style>
+
+<script>
+  // Typing effect
+  const phrases = [
+    "Transformando ideias em sistemas que funcionam de verdade.",
+    "Do estoque ao caixa: código que sustenta operações reais.",
+    "Aprendendo, construindo e entregando — todos os dias."
+  ];
+  const typedEl = document.getElementById('typed');
+  let pIndex = 0, cIndex = 0, deleting = false;
+
+  function typeLoop() {
+    const current = phrases[pIndex];
+    if (!deleting) {
+      cIndex++;
+      typedEl.textContent = current.slice(0, cIndex);
+      if (cIndex === current.length) {
+        deleting = true;
+        setTimeout(typeLoop, 1800);
+        return;
+      }
+    } else {
+      cIndex--;
+      typedEl.textContent = current.slice(0, cIndex);
+      if (cIndex === 0) {
+        deleting = false;
+        pIndex = (pIndex + 1) % phrases.length;
+      }
+    }
+    setTimeout(typeLoop, deleting ? 35 : 45);
+  }
+  typeLoop();
+
+  // Tabs
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('[data-panel]');
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach(b => b.setAttribute('aria-selected', 'false'));
+      btn.setAttribute('aria-selected', 'true');
+      panels.forEach(p => p.classList.add('hidden'));
+      document.querySelector(`[data-panel="${btn.dataset.tab}"]`).classList.remove('hidden');
+    });
+  });
+
+  // Reveal on scroll (single orchestrated pattern, staggered by section)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
